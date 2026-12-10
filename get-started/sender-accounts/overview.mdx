@@ -58,9 +58,10 @@ Workspace admins can connect a sender on behalf of a teammate and choose the own
 | *No badge* | Connected and sending normally. | Nothing. |
 | **Connecting** | Sign-in is in progress. | Finish the sign-in in the other tab. |
 | **Re-authorize** | The provider needs you to sign in again, for example after a password change. | Open the account's menu and choose **Re-authorize**. |
-| **Reconnect needed** | The account was disconnected or removed on the provider's side while campaigns still depend on it. | Open the account and choose **Reconnect**. |
+| **Error** | The connection stopped working, for example the provider ended the session. | Open the account's menu and choose **Re-authorize**. |
+| **Reconnect needed** | The account was disconnected or removed on the provider's side. This shows whether or not a campaign uses the sender. | Open the account's menu and choose **Reconnect**, then sign in with the same account as before. The same sender comes back with its campaigns, history and settings, and paused prospects resume. |
 | **Rate-limited** or **Suspended** | The provider has restricted the account. | Check the account on the provider's own site. Outzen pauses sending from it. |
-| **Paused**, **Error**, **Disconnected** | The account is not usable right now. | Reconnect it. |
+| **Paused** | The account is not usable right now. | Reconnect it. |
 | **Hibernated** | Your workspace was read-only for a week or more, so Outzen released the connection. Your campaigns and history are kept. | Choose **Reactivate** once the workspace is active again. |
 
 When an account is broken, a banner appears at the top of the app. Sending from it stops until you fix it, and queued steps wait. New prospects keep waiting for a working sender.
@@ -85,7 +86,7 @@ A campaign can use more than one sender per channel. Outzen spreads the work acr
 
 ## Disconnecting
 
-Use the account's menu, **Disconnect**. If active campaigns still use the sender, it is marked **Reconnect needed** instead of being removed, so those campaigns keep their place and you can reconnect or swap in another sender. Past conversations stay in your Inbox.
+Use the account's menu, **Disconnect**. If a campaign that has not finished still uses the sender, Outzen does not remove it and shows which campaigns use it, so swap in another sender there first. Past conversations stay in your Inbox. If you connect the same account again later, it comes back as the same sender with its history.
 
 <Frame caption="A sender's menu: Configure or Disconnect">
   <img src="/images/sa-menu.png" alt="A sender's menu: Configure or Disconnect" width="1100" height="640" />
