@@ -45,11 +45,11 @@ The public API is documented interactively at [https://outzen.ai/docs/api](https
 Authorization: Bearer pat_live_...
 ```
 
-The API covers the main things you do in the app, including campaigns, Lists, prospects, companies, conversations, the Do-Not-Contact list, meetings, products, templates, and brand voice. Every call is checked against the same permissions as the app, so a token can only do what your role allows.
+The API covers the main things you do in the app, including campaigns, Lists, prospects, companies, conversations, the Do-Not-Contact list, meetings, products, templates, and brand voice. For a List's table you can read its columns and rows, change cells, add a column or an AI column, run a column, and add an [incoming source](/audience/lists/sources-and-destinations#sources). Every call is checked against the same permissions as the app, so a token can only do what your role allows.
 
 ## MCP
 
-Outzen runs an MCP server at `https://outzen.ai/api/mcp`. Any MCP-capable AI client — Claude, ChatGPT, Codex, Cursor — can connect to it and work on your workspace through a curated set of tools (check readiness, set up products and templates, build Lists, see where credits went, read the inbox, book meetings, and more). Tools never send outreach, never delete records, and only spend credits against a quote you agreed to. Every call is checked against your role in whichever workspace you're using.
+Outzen runs an MCP server at `https://outzen.ai/api/mcp`. Any MCP-capable AI client — Claude, ChatGPT, Codex, Cursor — can connect to it and work on your workspace through a curated set of tools (check readiness, set up products and templates, build Lists, read and change a List's rows and columns, see where credits went, read the inbox, book meetings, and more). Tools never send outreach, never delete records, and only spend credits against a quote you agreed to. Every call is checked against your role in whichever workspace you're using.
 
 Calls are rate limited per token.
 

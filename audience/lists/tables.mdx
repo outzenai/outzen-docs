@@ -1,0 +1,155 @@
+---
+title: Columns and rows
+description: Every List is a table. Add your own columns, link Lists to each other, work out values with formulas, save views, and copy, paste and fill cells like a spreadsheet.
+---
+
+**Every List is a table.** A people List shows its prospects with the columns Outzen keeps for each person, and you can add columns of your own. A companies List or an Other List is a table of rows you shape yourself: businesses, accounts, events, anything you track.
+
+## Kinds of List
+
+When you click **New list**, you choose what goes in it under **What's in it?**. The kind can't be changed later.
+
+| Kind | What it holds |
+|---|---|
+| **People** | People to reach out to. Fill it from a search, a signal, a CSV or by hand. |
+| **Companies** | Businesses. It starts with name, website, phone and email columns. |
+| **Other** | Anything else, with columns you define. |
+
+On the Lists page, a companies List shows a **Companies** tag next to its name, and an Other List an **Other** tag.
+
+People searches, signals, **Add to list**, the Chrome extension and copying from another List add people, so they only offer people Lists. A companies or Other List gets its rows from you, a CSV, a [source](/audience/lists/sources-and-destinations), or a [Find people](/audience/lists/run-columns#find-people) column on another table.
+
+{/* SCREENSHOT: ls-new-kind — New list with the three kinds under What's in it? */}
+
+## Rows that can join a Campaign
+
+A row on a companies or Other List can join a Campaign as soon as it has a way to reach it: a valid **Email**, **Phone** or **LinkedIn URL** column. The **Contact** column on the table tells you where each row stands:
+
+- **Reachable**: the row has a valid contact and can be enrolled.
+- **Matches an existing contact**: the contact belongs to someone already in your workspace. The row is linked to them and can be enrolled.
+- **Same contact as another row**: two rows share a contact.
+- **Contact not valid**: fix the value in the contact column.
+- **No contact**: add an email, phone or LinkedIn URL.
+
+The toolbar shows how many rows the table has and how many are reachable. When a row becomes reachable on a List that an active Campaign uses, it is enrolled automatically, just like a person added to a people List.
+
+## The table
+
+A companies or Other List opens on its **Rows** tab. A people List opens on **Prospects**, with its own columns after the built-in ones.
+
+- **Edit a cell**: double-click it, press `Enter` or `F2`, or just start typing. `Enter` saves and moves down, `Tab` moves across, `Esc` cancels. `Delete` or `Backspace` clears the cell.
+- **Add a row**: **Add row** in the toolbar adds an empty row and opens its first cell.
+- **Search and filter**: search the table, or filter rows by any column. On the Rows tab you can also filter by contact status.
+- **Export**: **More → Export** downloads every row, or only the rows that match your search and filters. Select rows to export or delete just those.
+- **Recheck contacts**: **More → Recheck contacts** checks every row's contact columns again.
+
+{/* SCREENSHOT: ls-rows-grid — a companies List on the Rows tab: name column, a few columns, the Contact column, the toolbar */}
+
+## Add and change columns
+
+Click **+** at the end of the column headers (on a people List, **Add column** in the toolbar). The column form opens as a panel on the right. Give the column a name and a type:
+
+| Type | Holds |
+|---|---|
+| **Text**, **Long text** | Any text |
+| **Number**, **Money** | A number. Money also takes a currency, such as USD. |
+| **Date** | A date |
+| **Link** | A web address |
+| **Choice**, **Multiple choice** | One or several options from a list you set |
+| **Checkbox** | Yes or no |
+| **Email**, **Phone**, **LinkedIn URL** | A contact. A valid value makes the row reachable. |
+| **Person name** | The name of a person, so the row reads as a person rather than a business |
+
+The type menu also has columns Outzen fills for you: **Link to another list**, **Lookup** and **Rollup** under *From other rows*, and **Formula** under *From this row*. They are described below. The AI, enrichment, Find people and API call columns have [their own page](/audience/lists/run-columns).
+
+Each column header has a menu: **Edit column**, **Use as name column**, **Move left** or **Move right**, **Hide column** and **Delete column**. Changing a column's type keeps the values already in it; ones that don't fit the new type stay as typed. The **Columns** button shows and hides columns.
+
+<Note>
+  Deleting a column asks you first, and names any Campaign whose messages read it. A Fixed message step that uses the column stops sending to that List.
+</Note>
+
+## Link Lists to each other
+
+A **Link to another list** column connects a row to rows on another List, or on the same List. For example, link each person to their company on a companies List.
+
+- Pick the List to link to. **Show these links on the linked list too** (on by default) adds a matching column on the other List, so the link works both ways.
+- Add a match rule if you want Outzen to link rows for you: *a field here matches a column there*, such as a **Website** column here matching the **Website** column there. Outzen links the rows that match and keeps doing so as rows change.
+- To link by hand, open a link cell. It lists the linked rows, each with a button to unlink, and a search of the other List; click a result to link it.
+
+A link cell shows the first three linked rows as chips. Click one to open it on its List.
+
+Once a link exists, two more column types read through it:
+
+- **Lookup** shows a field of the linked rows, such as the company's industry next to each person.
+- **Rollup** sums up the linked rows: count them, count filled values, sum, average, lowest, highest, list the unique values, or check whether any box is ticked. You can count only linked rows where a field has a certain value.
+
+Lookups and rollups are read-only and update when the linked rows change. A CSV import can fill a link column too: the CSV value names the linked row by its name, or by one of the linked List's columns.
+
+## Formulas
+
+A **Formula** column works out a value from the row's other columns. Type column names in braces, for example `{Seats} * {Price per seat}`, or use **Insert a column** and the function list. Outzen checks the formula as you type and points to a mistake, then shows which columns it reads.
+
+A formula can't read another formula. Renaming a column it reads doesn't break it. A formula cell is read-only. If a row's values don't fit the formula, the cell shows an **Error** marker; hover it to see why. Deleting a column that a formula reads leaves the formula showing an error until you edit it.
+
+## Sort, filter and saved views
+
+Click a column's name to sort by it. That works for link, lookup, rollup and formula columns too. Filter by any column from the filter menu.
+
+Sorting or filtering on the columns Outzen fills covers up to 10,000 matching rows. With more, the table asks you to search or filter by another field first.
+
+**Views** save how a table looks: search, filters, sort, hidden columns, column order and widths. Use the view menu in the toolbar:
+
+- **Save as new view** keeps what is on screen. You can share it with everyone in the workspace, or keep it to yourself. Only people who can edit the List can share a view.
+- Change something while a view is open and it shows **Edited**, with **Save** and **Reset**. Nothing is saved until you click Save.
+- **Default** has no search, filter or sort. Your column widths in Default are your own and are remembered on any device.
+
+The open view is in the page address, so a link you share opens the same view.
+
+{/* SCREENSHOT: ls-views — the view menu: Default, shared and personal views, Save as new view */}
+
+## Copy, paste and fill
+
+The table works like a spreadsheet:
+
+- **Select a range**: `Shift` + arrow keys, or `Shift`-click a cell.
+- **Copy**: `Cmd + C` copies the range so you can paste it into a spreadsheet.
+- **Paste**: `Cmd + V` pastes a block from a spreadsheet, starting at the selected cell. One value fills the whole range.
+- **Fill**: drag the handle on the range's corner up or down, or press `Cmd + D` to fill down from the top row. Fill repeats the values; it doesn't continue number series.
+- **Clear**: `Delete` or `Backspace` clears the range.
+- **Undo**: `Cmd + Z`, or **Undo** on the message that follows, takes the last paste, fill or clear back.
+
+Values for columns Outzen fills (links, lookups, rollups, formulas, AI and enrichment columns) are left out of a paste. On the Rows tab, a paste longer than the rows below it asks first, then fills the rows that follow and adds the rest as new rows. A single paste can cover up to 2,000 rows and 20,000 cells; for more, import a CSV.
+
+On a people List, copy, paste and fill work on the List's own columns, and a paste never adds people.
+
+## Import a CSV into a table
+
+On a companies or Other List, **Import → Import CSV** maps your file to the table. For each CSV column you choose to:
+
+- **Skip** it,
+- **keep it as a new column** (Outzen guesses the type from the first values; you can change it),
+- **fill an existing column** (picked for you when the names match), or
+- **link rows** through a link column.
+
+One kept column names the rows. Under **Rows already in this list**, choose **Always add a new row**, or **Update the row with the same** value in a column you pick, such as a website or an ID. Updating is how you refresh a table from a newer export without making duplicates.
+
+## Use a row's columns in messages
+
+A Campaign step can read the person's row on the List they were enrolled from. In a Fixed message, open **Insert variable** and pick a column under **List columns**. It adds a token like `{{row.website}}`, which keeps working if you rename the column. Guided and Auto-draft steps also see the row's columns when writing. See [Personalization](/campaigns/personalization#use-list-columns).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="AI and enrichment columns" icon="sparkles" href="/audience/lists/run-columns">
+    Columns Outzen fills for each row: AI answers, profiles, work emails, people at a company, your own API.
+  </Card>
+  <Card title="Sources and destinations" icon="arrow-right-arrow-left" href="/audience/lists/sources-and-destinations">
+    Send rows into a table from your own systems, and send its rows and events out.
+  </Card>
+  <Card title="Lists" icon="list" href="/audience/lists">
+    How Lists work, their tabs, and deleting a List.
+  </Card>
+  <Card title="Keyboard shortcuts" icon="keyboard" href="/help/keyboard-shortcuts">
+    Every key the tables support.
+  </Card>
+</CardGroup>

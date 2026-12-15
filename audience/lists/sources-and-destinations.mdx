@@ -1,0 +1,107 @@
+---
+title: Sources and destinations
+description: Send rows into a table from your own systems with a private address, and send a List's rows, replies and meetings out to an address you choose as they happen.
+---
+
+**Sources bring rows in. Destinations send rows out.** A source gives a companies or Other List a private address your own systems can send records to. A destination sends a List's rows, and what happens to them, to an address you choose.
+
+## Sources
+
+Sources are on the **Sources** tab of a companies or Other List. (A people List's Sources tab holds its [search or signal](/audience/import-leads) instead.)
+
+Click **Add source** and choose **Incoming webhook**. Give it a name, then set how records become rows:
+
+- **Record ID field**: the field in each record that identifies it, `id` by default. A record whose ID is already on the table updates that row instead of adding a new one. For a field inside another field, write its path, such as `company.id`.
+- **Fill columns from fields with the same name** (on by default): a field named like a column fills that column.
+- **Fields to columns**: for fields named differently, pair each one with the column it fills (up to 50).
+
+{/* SCREENSHOT: sd-source-form — the source panel: name, Record ID field, Fill columns from fields with the same name, Fields to columns */}
+
+### Send records
+
+The source's card shows its private address, with **Copy**. Send it a JSON object, or an array of up to 500 objects, with a POST request. Each object needs the record ID field. For example:
+
+```json
+[
+  { "id": "acme", "name": "Acme Inc", "website": "https://acme.com", "email": "hello@acme.com" },
+  { "id": "globex", "name": "Globex", "website": "https://globex.com" }
+]
+```
+
+The address answers with what it added and updated. If you send too fast it answers `429`; wait a moment and send again.
+
+Anyone who has the address can add and update rows, so keep it private. If it leaks, click **Replace URL** on the card. The old address stops working at once, so update your system with the new one.
+
+Rows that arrive with a valid email, phone or LinkedIn URL can join Campaigns like any other row, and they can trigger columns set to [run on their own](/audience/lists/run-columns#which-rows-run).
+
+### Watch and manage a source
+
+The card shows whether the source is **Active** or **Paused**, its last run (for example *3 added · 1 updated · 2 failed*), and the last problem in plain words. Its menu has:
+
+- **Edit** the name and settings.
+- **Pause** or **Resume**. A paused source refuses what is sent to it (`409`).
+- **Activity**: the latest 50 runs, with what arrived, what was added, updated or failed, and why the first failures failed.
+- **Delete**. The rows it added stay on the table.
+
+## Destinations
+
+Destinations are on the **Destinations** tab of every List, people Lists included. Use one to keep another tool in step with a List: a CRM, a spreadsheet, an automation, or your own database.
+
+Click **Add destination** (the panel reads **Add an outgoing webhook**):
+
+- **Name** and the **address** to send to. It must be a public `https://` address.
+- **Send when**: **Row added**, **Row changed**, **Reply received** and **Meeting booked**. Pick at least one.
+- **Fields to send**: each field is a column of the List or one of the person's fields (Name, Title, Company, Email, Phone, LinkedIn URL, Fit score, Fit tier, Added on), under the name your receiver expects. **Add every column** adds them all. Only these fields are sent, with their values at the moment of sending.
+
+A new destination starts with Row added and Row changed, and either the person's name, email and LinkedIn URL (people Lists) or the table's first five columns.
+
+{/* SCREENSHOT: sd-destination-form — the destination panel: address, Send when, Fields to send */}
+
+### What is sent
+
+Each event is sent as a POST with a JSON body:
+
+```json
+{
+  "event": "row_added",
+  "deliveryId": "…",
+  "sentAt": "2026-12-15T09:30:00.000Z",
+  "list": { "id": "…", "name": "US SaaS accounts", "kind": "companies" },
+  "row": { "id": "…", "values": { "name": "Acme Inc", "website": "https://acme.com" } }
+}
+```
+
+`event` is `row_added`, `row_updated`, `reply_received` or `meeting_booked`. It is `manual` when you send every row again, and `test` for a test. A reply also carries `reply` (channel, text, time received), and a meeting carries `meeting` (title, start and end, status, join link, location).
+
+A row's events are sent in order. A send that gets no answer, times out or gets a busy or server error is tried again after 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours, then marked failed. After 20 failed sends in a row, the destination pauses itself until you resume it.
+
+### Check that a send came from Outzen
+
+When you add a destination, Outzen shows its **signing secret**. Every send carries an `X-Outzen-Signature` header in the form `t=<unix seconds>,v1=<signature>`. The signature is the hex HMAC-SHA256, with your secret as the key, of the timestamp, a dot, and the raw request body. Work it out on your side and compare. You can show the secret again, or replace it, from the destination's menu. Signatures made with the old secret stop matching at once.
+
+### Watch and manage a destination
+
+The card shows the events it sends, when it last delivered, how many sends are waiting, and how many failed this week. Its menu has:
+
+- **Edit** the address, events and fields.
+- **Send a test**: sends the newest row now and tells you whether it was delivered.
+- **Send all rows**: sends every row again with its values now. Useful after you add fields, or to fill a new tool.
+- **Pause** or **Resume**. Events that happen while it is paused wait, for up to 7 days, until you resume.
+- **Deliveries**: every send from the last 30 days, newest first, filtered by All, Failed or Waiting. Each shows the row, the event, its status, the number of tries and the answer it got, with **Send again** on a failed one.
+- **Signing secret** and **Delete**. Deleting stops all sends and removes its delivery log.
+
+Nothing is sent while your workspace is read-only.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Columns and rows" icon="table" href="/audience/lists/tables">
+    Kinds of List, columns, links, formulas and views.
+  </Card>
+  <Card title="AI and enrichment columns" icon="sparkles" href="/audience/lists/run-columns">
+    Columns that fill themselves when rows arrive.
+  </Card>
+  <Card title="API and MCP" icon="code" href="/workspace-settings/api-and-mcp">
+    Work with tables from your own code or an AI assistant.
+  </Card>
+</CardGroup>

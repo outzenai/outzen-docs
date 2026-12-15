@@ -34,6 +34,15 @@ Fixed messages are filled in with `{{tokens}}` like `{{firstName}}` and `{{compa
 
 [Templates](/brand-and-voice/templates) give you a ready-made starting point for Guided or Fixed steps.
 
+## Use list columns
+
+A step can read the person's row on the List they were enrolled from: any [column you added](/audience/lists/tables) to that List, or a column Outzen fills, such as an AI answer.
+
+- In a **Fixed message**, open **Insert variable** and pick a column under **List columns**. It adds a token like `{{row.website}}`. The token keeps working if you rename the column.
+- **Guided** and **Auto-draft** steps see the row's columns when writing, so you can refer to them in your instructions.
+
+If a Campaign has several audience Lists, the picker flags a column that not every List has. Before launch, Outzen checks that every column a Fixed message reads exists on each audience List, and names the step and List if one is missing. A row with an empty cell for a token is skipped rather than sent with a blank, as with any other token.
+
 <Frame caption="Choose Auto-draft, Guided or Fixed message on each message step">
   <img src="/images/cp-node-message.png" alt="Choose Auto-draft, Guided or Fixed message on each message step" width="1100" height="700" />
 </Frame>

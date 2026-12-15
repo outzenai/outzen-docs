@@ -1,9 +1,11 @@
 ---
 title: Lists
-description: A List is a group of prospects that a Campaign works through. Prospects get into a List with Import leads on the Prospects page; the Lists page is where you review them and manage each List.
+description: A List is a group of prospects, companies or other records that a Campaign works through. People get into a List with Import leads on the Prospects page; the Lists page is where you review them and manage each List.
 ---
 
 **A List is a group of prospects that a Campaign works through.** Prospects get into a List through [Import leads](/audience/import-leads) on the Prospects page. You then review who was added here, and choose the List as the audience when you [build a Campaign](/campaigns/build-a-campaign).
+
+Every List is also a table you can add your own columns to. Besides people Lists, you can make a **Companies** List or an **Other** List for anything you track, with columns you define. See [Columns and rows](/audience/lists/tables).
 
 Common ways to split Lists:
 
@@ -12,6 +14,8 @@ Common ways to split Lists:
 - **By motion**: "Funded in the last 90 days", "Engaged with a competitor"
 
 ## How prospects get into a List
+
+This section is about people Lists. A companies or Other List gets its rows from you, a CSV, a [source](/audience/lists/sources-and-destinations#sources), or a [Find people](/audience/lists/run-columns#find-people) column on another table.
 
 Open **Prospects** in the sidebar and click **Import leads**. Choose a source, then choose a List in step 2: an existing one, or **Create new list**.
 
@@ -32,7 +36,7 @@ Open **Prospects** in the sidebar and click **Import leads**. Choose a source, t
 
 Already have the people in Outzen? Filter the table on the **Prospects** page, select them and choose [**Add to list**](/audience/prospects#add-people-to-a-list).
 
-**New list** on the Lists page creates an empty List with just a name. Fill it afterwards with Import leads, or with the shortcuts on the List's own page ([details](/audience/import-leads#shortcuts-inside-a-list)).
+**New list** on the Lists page creates an empty List: give it a name and choose what's in it (**People**, **Companies** or **Other**; this can't be changed later). Fill it afterwards with Import leads, or with the shortcuts on the List's own page ([details](/audience/import-leads#shortcuts-inside-a-list)).
 
 A List can be fed by one search or signal, plus any CSV uploads or manual adds you do on top. To run a different search, create another List, or use **Clone list** from a row's menu on the Lists page to duplicate a List and its settings.
 
@@ -42,8 +46,9 @@ On the Lists page, **Source** shows what feeds each List: the signal's name, **S
   <img src="/images/ls-index.png" alt="The Lists page: each List with its source, status and number of prospects. New list is at the top right" width="1280" height="720" />
 </Frame>
 
-<Frame caption="New list asks only for a name. The new List starts empty">
-  <img src="/images/ls-new.png" alt="New list asks only for a name. The new List starts empty" width="1280" height="720" />
+{/* SCREENSHOT: ls-new — New list with a name and What's in it? (People, Companies, Other); replaces the old name-only shot */}
+<Frame caption="New list asks for a name and what goes in it. The new List starts empty">
+  <img src="/images/ls-new.png" alt="New list asks for a name and what goes in it. The new List starts empty" width="1280" height="720" />
 </Frame>
 
 ## What happens after people are found
@@ -52,16 +57,20 @@ Everything Outzen finds goes through a short sequence before it shows up as a pr
 
 ## The List page
 
-Open a List from **Lists** in the sidebar. It has three tabs:
+Open a List from **Lists** in the sidebar. A people List has four tabs:
 
-- **Prospects**: everyone in the List, with the fit rating, search, filters and export.
+- **Prospects**: everyone in the List, with the fit rating, search, filters, export, saved views, and any [columns you add](/audience/lists/tables).
 - **Sources**: the search or signal feeding the List, whether it is on, and its watch activity (found, added, rejected).
+- **Destinations**: where the List's rows, replies and meetings are sent as they happen. See [Sources and destinations](/audience/lists/sources-and-destinations#destinations).
 - **History**: a log of edits made to the source.
+
+A companies or Other List has **Rows** (the [table](/audience/lists/tables)), **Sources** ([incoming sources](/audience/lists/sources-and-destinations#sources)) and **Destinations**.
 
 On the same row as the tabs you will find the **One-time** or **Ongoing** badge, the List's status, the **Pause** (or **Resume**) button for the source, **Edit**, **Import** (CSV or add manually), **Enrich** ([enrich the whole List](/audience/enrichment#enrich-a-whole-list)) and a menu with **Delete list**.
 
-<Frame caption="A List's page: the Prospects, Sources and History tabs, the One-time or Ongoing badge and status, and the Pause, Edit, Import and Enrich buttons and menu">
-  <img src="/images/ls-header.png" alt="A List's page: the Prospects, Sources and History tabs, the One-time or Ongoing badge and status, and the Pause, Edit, Import and Enrich buttons and menu" width="1280" height="720" />
+{/* SCREENSHOT: ls-header — retake with the Destinations tab */}
+<Frame caption="A List's page: the tabs, the One-time or Ongoing badge and status, and the Pause, Edit, Import and Enrich buttons and menu">
+  <img src="/images/ls-header.png" alt="A List's page: the tabs, the One-time or Ongoing badge and status, and the Pause, Edit, Import and Enrich buttons and menu" width="1280" height="720" />
 </Frame>
 
 ## Ongoing or one-time
@@ -75,7 +84,7 @@ Details are in [Import leads](/audience/import-leads#ongoing-or-one-time).
 
 ## Limits on a List
 
-- There is no limit on how many prospects a List or workspace holds. CSV uploads, manual adds and clones cost no credits unless you choose to enrich.
+- There is no limit on how many prospects a List or workspace holds. CSV uploads, manual adds, sources and clones cost no credits unless you choose to enrich.
 - Finding prospects costs credits. See [How prospects get added](/audience/lists/how-prospects-get-added#what-you-pay-for) and [Plans and credits](/workspace-settings/plans-and-credits).
 
 ## Removing prospects and deleting a List
@@ -90,6 +99,9 @@ Details are in [Import leads](/audience/import-leads#ongoing-or-one-time).
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Columns and rows" icon="table" href="/audience/lists/tables">
+    Kinds of List, your own columns, links, formulas, views, and copy and paste.
+  </Card>
   <Card title="Import leads" icon="plus" href="/audience/import-leads">
     Search, signals, CSV and manual add, in detail.
   </Card>
@@ -98,8 +110,5 @@ Details are in [Import leads](/audience/import-leads#ongoing-or-one-time).
   </Card>
   <Card title="How prospects get added" icon="filter" href="/audience/lists/how-prospects-get-added">
     Filters, the fit rating, and what each search costs.
-  </Card>
-  <Card title="Reviewing prospects" icon="magnifying-glass" href="/audience/lists/review-prospects">
-    What to check after the first prospects are added and how to tighten.
   </Card>
 </CardGroup>

@@ -1,0 +1,105 @@
+---
+title: AI and enrichment columns
+description: Columns that Outzen fills for each row of a table. AI answers, person and company profiles, work emails, the people at a company, and calls to your own API. Covers running them, running on their own, and what they cost.
+---
+
+**Some columns fill themselves.** You set one up once and Outzen fills it for each row: an AI answer worked out from the row, a profile or a work email looked up from a link, the people who work at a company, or an answer from your own API.
+
+You add these columns on a companies or Other List's **Rows** tab, from the **+** at the end of the column headers. To enrich people on a people List, use [Enrich](/audience/enrichment) instead.
+
+| Column | What it fills | Cost |
+|---|---|---|
+| **Add AI column** | Answers you ask for, worked out from the row's own values | 1 credit per row it answers |
+| **Enrich person** | A person's profile, from their LinkedIn URL | 1 credit per row it finds |
+| **Enrich company** | A company's profile, from its LinkedIn page | 1 credit per row it finds |
+| **Find work email** | A person's work email, from their LinkedIn URL | 4 credits per email found |
+| **Find people** | People who work at the company, added to a people List | 1 credit per person added |
+| **Call an API** | Fields from your own API's answer | No credits |
+
+A row where nothing is found or answered costs nothing. Credit costs are kept in [Plans and credits](/workspace-settings/plans-and-credits).
+
+Each column's form opens as a panel on the right. Its footer has **Add column** (or **Save**) and **Save and run 10 rows**, and says what those 10 rows can cost at most.
+
+{/* SCREENSHOT: lt-add-menu — the + menu on the Rows tab: Add column, Add AI column, Enrich person, Enrich company, Find work email, Find people, Call an API */}
+
+## AI columns
+
+An AI column answers questions about each row using only what is in the row. It does not search the web.
+
+1. Name the column.
+2. Under **What it fills**, add the fields you want back, each with a name and a type (Text, Long text, Number, Checkbox, Link, Email or Date). You can ask for up to 10. The first one shows in the column; any of them can become its own column later.
+3. Write the instructions. Type `@`, or use **Insert column**, to put a column of the row into them. The form tells you which columns the instructions read: a row runs once those are filled.
+4. **Edit with AI** rewrites your instructions into clearer ones. It changes only the text box and costs nothing.
+
+For example, the instructions `From {{row.description}}, say in one line what the company sells, and whether it sells to businesses.` with the fields **Summary** (Text) and **Sells to businesses** (Checkbox).
+
+{/* SCREENSHOT: lt-ai-column — the AI column panel: fields, instructions with a column inserted, Run on, Run on its own */}
+
+## Enrichment columns
+
+**Enrich person**, **Enrich company** and **Find work email** look a record up from a link in the row. Pick the column that holds it: the person's LinkedIn URL for **Enrich person** and **Find work email**, the company's LinkedIn page for **Enrich company**. If the table has no column that fits, the form tells you which one to add first. The form lists what the lookup returns.
+
+## Find people
+
+Find people is for companies and Other Lists. For each company row it finds people who work there now with one of the job titles you give, adds them to a people List, and links them to the row.
+
+- **Company page**: the column with the company's LinkedIn page.
+- **Job titles**: up to 10.
+- **People per company**: 1 to 25 (5 by default).
+- **Add them through**: a [link column](/audience/lists/tables#link-lists-to-each-other) on this table that points at a people List. If there isn't one, add a link column to a people List first.
+
+The cell shows the names of the people added. The people land on that people List like anyone else, so a Campaign using it enrolls them automatically.
+
+## Call an API
+
+Call an API calls your own service once for each row and fills the column from its answer. It costs no credits.
+
+- **Method and address**: GET, POST, PUT or PATCH, to a public `https://` address.
+- **Headers** (up to 10) and a **JSON body** (not for GET).
+- **Key**: if your API needs one, enter it here and put `{{secret}}` where it goes, for example in an `Authorization` header. The key is stored securely and never shown again; type a new one to replace it.
+- **What it reads from the answer**: up to 20 fields, each with a name, where its value sits in the JSON answer (such as `data.plan` or `results.0.name`), and a type.
+
+Use **Insert column** to put a column of the row into the address, a header or the body. A call must answer within 10 seconds with JSON of up to 1 MB, and redirects aren't followed. When a call fails, the cell's details say why, for example that the address could not be reached, refused the key, or asked to slow down.
+
+There is no test button. Use **Save and run 10 rows** to try a new column on a few rows.
+
+## Which rows run
+
+Every one of these columns shares two settings:
+
+- **Run on**: every row, or only rows where a column you pick is filled, or empty.
+- **Run on its own**: when it's on, a row's cell runs by itself as soon as the columns it reads are filled in, whether by an edit, an import, a source or another column. When it's off, cells run only when you run them.
+
+## Run a column
+
+Nothing is charged until you run it:
+
+- **Save and run 10 rows** in the column's form.
+- In the column's header menu: **Run first 10 rows**, **Run empty cells**, or **Re-run every row**. Re-running replaces filled cells with new answers.
+- Select rows and click **Run** in the bar at the bottom.
+- Open a cell and click **Run this cell**.
+
+Before a run starts you see how many rows it covers, which rows it leaves out and why, and the most it can cost.
+
+While it runs, cells show **Queued** or **Running…**, and the List's banner shows the run. A cell that didn't get a value says **Nothing found**, **Failed**, **Out of credits** or **Not run**. If your credits run out partway, the run stops; buy a pack and run the empty cells again.
+
+## Cell details
+
+Open a cell (double-click, `Enter` or `F2`) to see what its last run did and why, when it ran and what it cost, and every field it returned. Next to each field:
+
+- **Add as column** turns that field into a column of its own, filled at once from the runs already done, or
+- the name of the column that already shows it.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Columns and rows" icon="table" href="/audience/lists/tables">
+    Kinds of List, column types, links, formulas, views, and copy and paste.
+  </Card>
+  <Card title="Plans and credits" icon="coins" href="/workspace-settings/plans-and-credits">
+    What every action costs.
+  </Card>
+  <Card title="Enrichment" icon="wand-magic-sparkles" href="/audience/enrichment">
+    Enriching prospects on the Prospects page and in people Lists.
+  </Card>
+</CardGroup>

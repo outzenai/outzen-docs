@@ -14,7 +14,7 @@ ask-outzen.mdx                   Ask Outzen chat
 
 get-started/                    How Outzen works + sender accounts (LinkedIn / Email / WhatsApp)
 brand-and-voice/                Brand + Voice, Templates, Products
-audience/                       Lists, signals, how prospects land, review, Prospects, Companies, enrichment
+audience/                       Lists, tables (columns, AI and enrichment columns, sources and destinations), signals, how prospects land, review, Prospects, Companies, enrichment
 campaigns/                      Overview, build a campaign, personalization, launch and manage, sending safety
 inbox/                          Inbox, handling replies, AI reply drafts
 meetings/                       Meetings + calendar integrations
