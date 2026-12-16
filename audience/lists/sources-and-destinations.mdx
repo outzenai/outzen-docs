@@ -43,6 +43,15 @@ The card shows whether the source is **Active** or **Paused**, its last run (for
 - **Activity**: the latest 50 runs, with what arrived, what was added, updated or failed, and why the first failures failed.
 - **Delete**. The rows it added stay on the table.
 
+### Other ways to add rows
+
+You don't need a source to add rows from outside the app:
+
+- **The API**: send up to 100 rows at a time to a companies or Other List, with values by column key. Give each row a `key` (its ID in your system) and a row whose key is already on the table is updated instead of added, just like a source's record ID. Or name a match column, such as Website, and a row whose value matches an existing row updates that row. With neither, every row is added, so sending the same rows twice adds them twice. An update fills the values you send and leaves the rest of the row as it was. See [API and MCP](/workspace-settings/api-and-mcp).
+- **An AI assistant**: ask Ask Outzen, or an assistant connected through MCP, to add rows to the List. Ask Outzen shows you the List, the rows, the columns and whether existing rows will be updated, and waits for your OK.
+
+Rows added these ways are free. Like rows from a source, they can join Campaigns and trigger columns set to run on their own. People Lists add people through **Add prospect**, a CSV or a search instead.
+
 ## Destinations
 
 Destinations are on the **Destinations** tab of every List, people Lists included. Use one to keep another tool in step with a List: a CRM, a spreadsheet, an automation, or your own database.
