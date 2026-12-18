@@ -5,7 +5,7 @@ description: Columns that Outzen fills for each row of a table. AI answers, pers
 
 **Some columns fill themselves.** You set one up once and Outzen fills it for each row: an AI answer worked out from the row, a profile or a work email looked up from a link, the people who work at a company, or an answer from your own API.
 
-You add these columns on a companies or Other List's **Rows** tab, from the **+** at the end of the column headers. To enrich people on a people List, use [Enrich](/audience/enrichment) instead.
+You add these columns on a companies or Other List's **Rows** tab, from the **+** at the end of the column headers. On a people List, **Add column** in the toolbar offers **Add AI column** and **Call an API**, and both can read the person (see [On a people List](#on-a-people-list)). To enrich people on a people List, use [Enrich](/audience/enrichment) instead.
 
 | Column | What it fills | Cost |
 |---|---|---|
@@ -63,6 +63,19 @@ Use **Insert column** to put a column of the row into the address, a header or t
 
 There is no test button. Use **Save and run 10 rows** to try a new column on a few rows.
 
+## On a people List
+
+On a people List, **Add column** in the toolbar offers **Add AI column** and **Call an API**. Besides the List's own columns, they can read the person. Under **Insert field**, or when you type `@` in the AI instructions, the **Person** group offers:
+
+- first name, last name, full name, job title, LinkedIn headline, location, email and LinkedIn URL;
+- the company's name, industry, employee count, HQ and founded year.
+
+For example: `Write a one-line opener for {{firstName}} that mentions what {{company}} does.` A field the person doesn't have is left empty.
+
+A row doesn't wait for the person's fields the way it waits for a column. So a column that reads only the person can't run on its own: run it from its header menu, or set **Run on** to a column.
+
+Companies and Other Lists can't read a person this way, because their rows aren't people.
+
 ## Which rows run
 
 Every one of these columns shares two settings:
@@ -76,7 +89,7 @@ Nothing is charged until you run it:
 
 - **Save and run 10 rows** in the column's form.
 - In the column's header menu: **Run first 10 rows**, **Run empty cells**, or **Re-run every row**. Re-running replaces filled cells with new answers.
-- Select rows and click **Run** in the bar at the bottom.
+- On a companies or Other List, select rows and click **Run** in the bar at the bottom.
 - Open a cell and click **Run this cell**.
 
 Before a run starts you see how many rows it covers, which rows it leaves out and why, and the most it can cost.
@@ -85,7 +98,7 @@ While it runs, cells show **Queued** or **Running…**, and the List's banner sh
 
 ## Cell details
 
-Open a cell (double-click, `Enter` or `F2`) to see what its last run did and why, when it ran and what it cost, and every field it returned. Next to each field:
+Open a cell (double-click, `Enter` or `F2`; on a people List, click it) to see what its last run did and why, when it ran and what it cost, and every field it returned. Next to each field:
 
 - **Add as column** turns that field into a column of its own, filled at once from the runs already done, or
 - the name of the column that already shows it.
