@@ -34,13 +34,15 @@ Open a company and its **Lists** tab shows the Lists it's on, companies Lists in
 
 ## Rows that can join a Campaign
 
-A row on a companies or Other List can join a Campaign as soon as it has a way to reach it: a valid **Email**, **Phone** or **LinkedIn URL** column. The **Reachability** column on the table tells you whether a Campaign can reach each row, and if not, why:
+A row on a companies or Other List can join a Campaign as soon as it has a way to reach it: a valid **Email**, **Phone** or **LinkedIn URL** column. The **Reachability** column tells you whether a Campaign can reach each row, and if not, why. It's hidden at first: turn it on under **Columns**.
 
 - **Reachable**: the row has a valid contact and can be enrolled.
 - **Reachable · existing contact**: the contact belongs to someone already in your workspace. The row is linked to them and can be enrolled.
 - **Duplicate on this list**: another row on this List has the same contact.
 - **Invalid contact info**: fix the value in the contact column.
 - **No contact info**: add an email, phone or LinkedIn URL.
+
+Reachability follows the row's contact columns. Clear a contact, or delete a contact column, and the affected rows are checked again (for a deleted column this runs in the background, so refresh after a minute). A row that's already in a Campaign stays linked to its person, so that Campaign keeps going.
 
 To see only some of them, add a **Reachability** rule under **Filters**, for example *Reachability is any of No contact info, Invalid contact info* to find the rows to fix. The toolbar shows how many rows the table has and how many are reachable. When a row becomes reachable on a List that an active Campaign uses, it is enrolled automatically, just like a person added to a people List.
 
