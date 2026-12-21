@@ -34,25 +34,25 @@ Open a company and its **Lists** tab shows the Lists it's on, companies Lists in
 
 ## Rows that can join a Campaign
 
-A row on a companies or Other List can join a Campaign as soon as it has a way to reach it: a valid **Email**, **Phone** or **LinkedIn URL** column. The **Contact** column on the table tells you where each row stands:
+A row on a companies or Other List can join a Campaign as soon as it has a way to reach it: a valid **Email**, **Phone** or **LinkedIn URL** column. The **Reachability** column on the table tells you whether a Campaign can reach each row, and if not, why:
 
 - **Reachable**: the row has a valid contact and can be enrolled.
-- **Matches an existing contact**: the contact belongs to someone already in your workspace. The row is linked to them and can be enrolled.
-- **Same contact as another row**: two rows share a contact.
-- **Contact not valid**: fix the value in the contact column.
-- **No contact**: add an email, phone or LinkedIn URL.
+- **Reachable · existing contact**: the contact belongs to someone already in your workspace. The row is linked to them and can be enrolled.
+- **Duplicate on this list**: another row on this List has the same contact.
+- **Invalid contact info**: fix the value in the contact column.
+- **No contact info**: add an email, phone or LinkedIn URL.
 
-The toolbar shows how many rows the table has and how many are reachable. When a row becomes reachable on a List that an active Campaign uses, it is enrolled automatically, just like a person added to a people List.
+To see only some of them, add a **Reachability** rule under **Filters**, for example *Reachability is any of No contact info, Invalid contact info* to find the rows to fix. The toolbar shows how many rows the table has and how many are reachable. When a row becomes reachable on a List that an active Campaign uses, it is enrolled automatically, just like a person added to a people List.
 
 ## The table
 
 Every List opens on its **Rows** tab. On a people List each row is a prospect, and the List's own columns follow the built-in ones.
 
-The toolbar is the same on every kind of List: the view menu, search, **Filters**, the row count, then **Columns**, **Add column**, **Export**, **More** and **Add row**. A people List also has a sort menu; a companies or Other List has a contact filter.
+The toolbar is the same on every kind of List: the view menu, search, **Filters**, the row count, then **Columns**, **Add column**, **Export**, **More** and **Add row**. A people List also has a sort menu.
 
 - **Edit a cell**: double-click it, press `Enter` or `F2`, or just start typing. `Enter` saves and moves down, `Tab` moves across, `Esc` cancels. `Delete` or `Backspace` clears the cell.
-- **Add a row**: **Add row** in the toolbar adds an empty row and opens its first cell. On a people List it opens **Add prospect**, because each row there is a person.
-- **Search and filter**: search the table, or add rules under **Filters** for any of the List's columns. On a companies or Other List you can also filter by contact status.
+- **Add a row**: **Add row** in the toolbar adds an empty row at the end and opens its first cell. The row is saved as soon as you type a value in any of its cells; press `Esc` before typing anything and it goes away. On a people List it opens **Add prospect**, because each row there is a person.
+- **Search and filter**: search the table, or add rules under **Filters** for any of the List's columns. On a companies or Other List, Filters also has **Reachability**.
 - **Show and hide columns**: **Columns** lists every column. Hide or show one with the eye, drag one by its handle to move it, or reset the widths. With no view open this changes the table for everyone on the List; in a saved view it changes only that view.
 - **Export**: **Export** downloads the rows you selected, or else every row that matches your search and filters.
 - **Select rows**: tick rows and a bar opens under the toolbar. On a companies or Other List it has **Export**, **Run** (an AI or enrichment column on just those rows) and **Delete**. On a people List it has **Enrich**, **Export**, **Add to list**, **Run** and **Remove from list**. Removing someone takes them off this List only: their Campaigns from this List stop, their conversation history stays, and they stay in Prospects and on any other List.
