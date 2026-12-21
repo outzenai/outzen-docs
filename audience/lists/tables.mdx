@@ -48,17 +48,22 @@ The toolbar shows how many rows the table has and how many are reachable. When a
 
 Every List opens on its **Rows** tab. On a people List each row is a prospect, and the List's own columns follow the built-in ones.
 
+The toolbar is the same on every kind of List: the view menu, search, **Filters**, the row count, then **Columns**, **Add column**, **Export**, **More** and **Add row**. A people List also has a sort menu; a companies or Other List has a contact filter.
+
 - **Edit a cell**: double-click it, press `Enter` or `F2`, or just start typing. `Enter` saves and moves down, `Tab` moves across, `Esc` cancels. `Delete` or `Backspace` clears the cell.
 - **Add a row**: **Add row** in the toolbar adds an empty row and opens its first cell. On a people List it opens **Add prospect**, because each row there is a person.
-- **Search and filter**: search the table, or filter rows by any column. On the Rows tab you can also filter by contact status.
-- **Export**: **More → Export** downloads every row, or only the rows that match your search and filters. Select rows to export or delete just those.
-- **Recheck contacts**: **More → Recheck contacts** checks every row's contact columns again.
+- **Search and filter**: search the table, or add rules under **Filters** for any of the List's columns. On a companies or Other List you can also filter by contact status.
+- **Show and hide columns**: **Columns** lists every column. Hide or show one, move it, or reset the widths. With no view open this changes the table for everyone on the List; in a saved view it changes only that view.
+- **Export**: **Export** downloads the rows you selected, or else every row that matches your search and filters.
+- **Select rows**: tick rows and a bar opens under the toolbar. On a companies or Other List it has **Export**, **Run** (an AI or enrichment column on just those rows) and **Delete**. On a people List it has **Enrich**, **Export**, **Add to list**, **Run** and **Remove from list**. Removing someone takes them off this List only: their Campaigns from this List stop, their conversation history stays, and they stay in Prospects and on any other List.
+- **Recheck contacts**: on a companies or Other List, **More → Recheck contacts** checks every row's contact columns again.
+- **Enrich the whole List**: on a people List, **More → Enrich whole list**. See [Enrichment](/audience/enrichment#enrich-a-whole-list).
 
 {/* SCREENSHOT: ls-rows-grid — a companies List on the Rows tab: name column, a few columns, the Contact column, the toolbar */}
 
 ## Add and change columns
 
-Click **+** at the end of the column headers (on a people List, **Add column** in the toolbar). The column form opens as a panel on the right. Give the column a name and a type:
+Click **Add column** in the toolbar, or **+** at the end of the column headers, and choose **Add column**. The column form opens as a panel on the right. Give the column a name and a type:
 
 | Type | Holds |
 |---|---|
@@ -104,7 +109,7 @@ A formula can't read another formula. Renaming a column it reads doesn't break i
 
 ## Sort, filter and saved views
 
-Click a column's name to sort by it. That works for link, lookup, rollup and formula columns too. Filter by any column from the filter menu.
+Click a column's name to sort by it. That works for link, lookup, rollup and formula columns too. Filter by any column from **Filters**.
 
 Sorting or filtering on the columns Outzen fills covers up to 10,000 matching rows. With more, the table asks you to search or filter by another field first.
 
@@ -135,7 +140,7 @@ On a people List, copy, paste and fill work on the List's own columns, and a pas
 
 ## Import a CSV into a table
 
-On a companies or Other List, **Import → Import CSV** maps your file to the table. For each CSV column you choose to:
+On a companies or Other List, **Import CSV** maps your file to the table. For each CSV column you choose to:
 
 - **Skip** it,
 - **keep it as a new column** (Outzen guesses the type from the first values; you can change it),
