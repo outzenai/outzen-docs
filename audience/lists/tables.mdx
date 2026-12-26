@@ -85,6 +85,17 @@ The type menu also has columns Outzen fills for you: **Link to another list**, *
 
 Each column header has a menu (▾): **Sort ascending** or **Sort descending**, **Edit column**, **Hide column** and **Delete column**. To move a column, drag the grip on its header to where you want it; the name column stays first. On an Other List it also has **Use as name column**, to pick the column that names each row; a companies List is always named by its **Company** column. Changing a column's type keeps the values already in it; ones that don't fit the new type stay as typed. The **Columns** button shows and hides columns.
 
+### Shared fields
+
+On a people List, a new text, number, money, date, link, choice or checkbox column is a **shared field** of the person. On a companies List it is a shared field of the company. Its value belongs to the person or company, not to the List, so every List that shows the field shows the same value. Change it on one List and it changes on all of them, and on the prospect or company page. A shared column has a small link mark next to its name.
+
+- **Use a field on another List**: add a column with the same name. The form says it uses the existing field, and its type is set to the field's.
+- **Keep a value on one List**: tick **Only this list** in the column form. Each row then keeps its own value. A column that names the rows, and a **Link** (web address) column on a companies List, start as Only this list.
+- **Rename or change a shared column**: its new name, type or options apply on every List that shows it. Hiding and moving a column only change this List.
+- **Delete a shared column**: the values stay with the people or companies, and come back if you add the field to a List again. When it is the last column that shows the field, you can also delete the field and its values.
+
+Contact, name and the columns Outzen fills stay on their List. So do every column on an Other List, and columns added before shared fields.
+
 <Note>
   Deleting a column asks you first, and names any Campaign whose messages read it. A Fixed message step that uses the column stops sending to that List.
 </Note>
