@@ -62,7 +62,7 @@ The toolbar is the same on every kind of List: the view menu, search, **Filters*
 - **Export**: **Export**, at the top of the List's page next to **Import CSV**, downloads the rows you selected, or else every row that matches your search and filters.
 - **Select rows**: tick rows and a bar opens under the toolbar. On a companies or Other List it has **Export**, **Run** (an AI or enrichment column on just those rows) and **Delete**. On a people List it has **Enrich**, **Export**, **Add to list**, **Run** and **Remove from list**. Removing someone takes them off this List only: their Campaigns from this List stop, their conversation history stays, and they stay in Prospects and on any other List.
 - **Recheck contacts**: on a companies or Other List, **More → Recheck contacts** checks every row's contact columns again.
-- **Enrich the whole List**: on a people List, **Enrich list** at the top of the page. See [Enrichment](/audience/enrichment#enrich-a-whole-list).
+- **Enrich the whole List**: **Enrich list** at the top of the page. On a people List it enriches the people; on a companies List, the company on each row. See [Enrichment](/audience/enrichment#enrich-a-whole-list).
 
 {/* SCREENSHOT: ls-rows-grid — a companies List on the Rows tab: name column, a few columns, the Contact column, the toolbar */}
 
@@ -103,6 +103,7 @@ A companies List also shows the company's own details as columns. **Industry**, 
 - **Industry, HQ city, HQ country, Size range, Founded, Description and Notes** can be edited in the table. An edit changes the company itself, so it shows on every List with that company and on the company page.
 - **The others come from the company record** (Employees, Revenue, funding and the rest). Their cells can't be edited in the table; edit them on the company page instead.
 - A company column can be hidden, moved and resized, but not renamed or deleted, and no other column on the List can take its name.
+- **Enrich list** fills the company columns from each company's LinkedIn page. Funding columns are filled by company searches, not by enrichment.
 - A row that isn't matched to a company yet keeps what you type in an editable company column. Once the row is matched, the value fills the company's detail only if that detail is empty.
 
 <Note>
