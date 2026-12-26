@@ -1,15 +1,45 @@
 ---
 title: Sources and destinations
-description: Send rows into a table from your own systems with a private address, and send a List's rows, replies and meetings out to an address you choose as they happen.
+description: Fill a companies List with local businesses from Google Maps, send rows into a table from your own systems with a private address, and send a List's rows, replies and meetings out to an address you choose as they happen.
 ---
 
-**Sources bring rows in. Destinations send rows out.** A source gives a companies or Other List a private address your own systems can send records to. A destination sends a List's rows, and what happens to them, to an address you choose.
+**Sources bring rows in. Destinations send rows out.** A source fills a companies or Other List by itself: with businesses found on Google Maps, or with records your own systems send to a private address. A destination sends a List's rows, and what happens to them, to an address you choose.
 
 ## Sources
 
 Sources are on the **Sources** tab of a companies or Other List. (A people List's Sources tab holds its [search or signal](/audience/import-leads) instead.)
 
-Click **Add source** and choose **Incoming webhook**. Give it a name, then set how records become rows:
+Click **Add source** and choose a kind:
+
+- **Google Maps businesses** (companies Lists): local businesses by type and place, once or on a schedule. See [Google Maps businesses](#google-maps-businesses).
+- **Incoming webhook**: records your own systems send. See below.
+
+### Google Maps businesses
+
+Find local businesses, such as dentists in Austin or coffee shops in Shoreditch, and add each one to a companies List as a company. You can also start from **Import leads → From Google Maps**, which lets you pick a companies List or create a new one.
+
+Fill in:
+
+- **Type of business** and **Place** (a city, a neighbourhood or a region, as you would type it into Google Maps), and the **Country**.
+- **Businesses per search**: up to 200.
+- **Runs**: **One-time**, **Daily** or **Weekly**. A scheduled search runs again and adds the places it hasn't found before.
+- **Businesses with several locations**: **Each location is its own company** (best when you reach out to each branch), or **Group locations by website** (branches that share a website become one company). Changing this later matches every row to its company again.
+
+Each business becomes a row with its name, **Website**, **Phone** and **Maps listing** (its Google Maps link). Its company gets **Company phone**, **Address**, **Business category**, **Rating** and **Reviews**. These are kept on the company, so they also appear on the [Companies](/audience/companies) tab and on any List the company is on. The first time you add the source, the panel lists the columns it will add to the List and the company columns it will show. Businesses that have closed for good are skipped.
+
+**Cost:** 1 credit for each business added. A business already on the List is updated (its rating, reviews and the rest) and isn't charged again. A search never finds more businesses than your credits cover, and it doesn't run at all with less than 1 credit or while your workspace is read-only.
+
+To keep only well-rated places, filter the List by **Rating** or **Reviews** once they arrive.
+
+Google Maps gives most businesses a phone number but no email. A row with a valid phone [can join a Campaign](/audience/lists/tables#rows-that-can-join-a-campaign); add an email column, by hand or with a CSV, to reach businesses by email.
+
+The source's card shows how often it runs, the search, and when it runs next, or **Running now** while it searches (it can take a few minutes; new rows appear when it finishes). Click **Run now** to search again straight away. A paused source doesn't run until you resume it.
+
+{/* SCREENSHOT: sd-maps-source — the Google Maps businesses panel: type of business, place, country, businesses per search, Runs, several locations, the columns notice */}
+
+### Incoming webhook
+
+Give it a name, then set how records become rows:
 
 - **Record ID field**: the field in each record that identifies it, `id` by default. A record whose ID is already on the table updates that row instead of adding a new one. For a field inside another field, write its path, such as `company.id`.
 - **Fill columns from fields with the same name** (on by default): a field named like a column fills that column.
@@ -17,7 +47,7 @@ Click **Add source** and choose **Incoming webhook**. Give it a name, then set h
 
 {/* SCREENSHOT: sd-source-form — the source panel: name, Record ID field, Fill columns from fields with the same name, Fields to columns */}
 
-### Send records
+#### Send records
 
 The source's card shows its private address, with **Copy**. Send it a JSON object, or an array of up to 500 objects, with a POST request. Each object needs the record ID field. For example:
 
@@ -39,7 +69,7 @@ Rows that arrive with a valid email, phone or LinkedIn URL can join Campaigns li
 The card shows whether the source is **Active** or **Paused**, its last run (for example *3 added · 1 updated · 2 failed*), and the last problem in plain words. Its menu has:
 
 - **Edit** the name and settings.
-- **Pause** or **Resume**. A paused source refuses what is sent to it (`409`).
+- **Pause** or **Resume**. A paused incoming webhook refuses what is sent to it (`409`); a paused Google Maps search doesn't run.
 - **Activity**: the latest 50 runs, with what arrived, what was added, updated or failed, and why the first failures failed.
 - **Delete**. The rows it added stay on the table.
 
