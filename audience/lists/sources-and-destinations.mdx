@@ -11,17 +11,17 @@ Sources are on the **Sources** tab of a companies or Other List. (A people List'
 
 Click **Add source** and choose a kind:
 
-- **Google Maps businesses** (companies Lists): local businesses by type and place, once or on a schedule. See [Google Maps businesses](#google-maps-businesses).
+- **Google Maps businesses** (companies Lists): local businesses by type and place. See [Google Maps businesses](#google-maps-businesses).
 - **Incoming webhook**: records your own systems send. See below.
 
 ### Google Maps businesses
 
-Find local businesses, such as dentists in Austin or coffee shops in Shoreditch, and add each one to a companies List as a company. You can also start from **Import leads → From Google Maps**: step 1, **Search**, takes the business, place and country; step 2, **Import destination**, picks a companies List (or creates a new one) and sets the Import Schedule. Or ask [Ask Outzen](/ask-outzen) or an assistant connected through [MCP](/workspace-settings/api-and-mcp): it tells you what the search will cost and waits for your OK before it starts.
+Find local businesses, such as dentists in Austin or coffee shops in Shoreditch, and add each one to a companies List as a company. You can also start from **Import leads → From Google Maps**: step 1, **Search**, takes the business, place, country and how many; step 2, **Import destination**, picks a companies List (or creates a new one). Or ask [Ask Outzen](/ask-outzen) or an assistant connected through [MCP](/workspace-settings/api-and-mcp): it tells you what the search will cost and waits for your OK before it starts.
 
 Fill in:
 
 - **Type of business** and **Place** (a city, a neighbourhood or a region, as you would type it into Google Maps), and the **Country**.
-- **Import Schedule**, the same as for people searches: **One-time** runs the search once (set **How many to import**, up to 200). **Ongoing** runs it again **Daily** or **Weekly** (set **How many per run**, up to 200) and adds the places it hasn't found before. See [Ongoing or one-time](/audience/import-leads#ongoing-or-one-time).
+- **How many to import**: up to 200. That's the most one Google Maps search returns, so for more, add a search for each neighbourhood or nearby town.
 - **Businesses with several locations**: **Each location** (every branch is a company of its own; best when you reach out to each branch), or **Group by website** (branches that share a website become one company). Changing this later matches every row to its company again.
 
 Each business becomes a row with its name, **Website**, **Phone** and **Maps listing** (its Google Maps link). Its company gets **Company phone**, **Address**, **Business category**, **Rating** and **Reviews**. These are kept on the company, so they also appear on the [Companies](/audience/companies) tab and on any List the company is on. The first time you add the source, the panel lists the columns it will add to the List and the company columns it will show. Businesses that have closed for good are skipped.
@@ -32,7 +32,7 @@ To keep only well-rated places, filter the List by **Rating** or **Reviews** onc
 
 Google Maps gives most businesses a phone number but no email. A row with a valid phone [can join a Campaign](/audience/lists/tables#rows-that-can-join-a-campaign); add an email column, by hand or with a CSV, to reach businesses by email.
 
-The source's card shows how often it runs, the search, and when it runs next, or **Running now** while it searches (it can take a few minutes; new rows appear when it finishes). Click **Run now** to search again straight away. A paused source doesn't run until you resume it.
+The search runs once, as soon as you add it. The source's card shows the search and when it last ran, or **Running now** while it searches (it can take a few minutes; new rows appear when it finishes). Click **Run now** to run the same search again: it adds only businesses that aren't already on the List, and Google Maps mostly returns the same ones, so a repeat adds few. A paused source doesn't run until you resume it.
 
 {/* SCREENSHOT: sd-maps-source — the Google Maps businesses panel: type of business, place, country, businesses per search, Runs, several locations, the columns notice */}
 
