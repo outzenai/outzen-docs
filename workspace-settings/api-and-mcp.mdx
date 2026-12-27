@@ -49,7 +49,7 @@ The API covers the main things you do in the app, including campaigns, Lists, pr
 
 ## MCP
 
-Outzen runs an MCP server at `https://outzen.ai/api/mcp`. Any MCP-capable AI client — Claude, ChatGPT, Codex, Cursor — can connect to it and work on your workspace through a curated set of tools (check readiness, set up products and templates, build Lists, find local businesses on Google Maps, add, read and change a List's rows and columns, see where credits went, read the inbox, book meetings, and more). Tools never send outreach, never delete records, and only spend credits against a quote you agreed to. Every call is checked against your role in whichever workspace you're using.
+Outzen runs an MCP server at `https://outzen.ai/api/mcp`. Any MCP-capable AI client — Claude, ChatGPT, Codex, Cursor — can connect to it and work on your workspace through a curated set of tools (check readiness, set up products and templates, build Lists, find local businesses on Google Maps, add, read and change a List's rows and columns, see where credits went, read the inbox, book meetings, and more). Tools can start outreach: launching or resuming a campaign sends its messages from your connected accounts, so the assistant shows you a review first (who it reaches, from which accounts, the most credits it can use) and goes ahead only after you confirm. Adding people to a List that a live campaign uses enrolls them too, and the assistant says so before it adds them. Tools never delete records, and only spend credits against a quote you agreed to. Every call is checked against your role in whichever workspace you're using.
 
 Calls are rate limited per token.
 
